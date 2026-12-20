@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="a6a0fc356efb">
+<meta name="build" content="c0e95884a3f5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d4f6b">
+<meta name="theme-color" content="#4fc3e8">
 <title>Bản Đồ Kho Báu – Toạ Độ & La Bàn</title>
 <meta name="description" content="Game trí tuệ: đọc manh mối trên bản đồ – toạ độ ô (cột chữ, hàng số) và hướng la bàn Đông Tây Nam Bắc – để tìm đúng chỗ đào kho báu trên đảo. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#5d4128; --c2:#33220f; --bd:#1d1206; --pill:rgba(40,26,12,.82); }
+  :root { --a:#ffd54f; --c1:#ef6c00; --c2:#bf360c; --bd:#4e1f00; --pill:rgba(191,54,12,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#0d4f6b; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#4fc3e8; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -727,7 +727,7 @@ const GAME = {
       if (anim.t > n * stepT + 1.5) nextRound(); }
   },
   draw(c, t) {
-    if (!lv) { c.fillStyle = '#0d4f6b'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
+    if (!lv) { c.fillStyle = '#4fc3e8'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
     // sóng vỗ nhẹ
     c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 2; for (let k = 0; k < 6; k++) { const yy = (k * 137 + t * 12) % H; c.beginPath(); c.arc((k * 251) % W, yy, 14 * U, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); }
     if (hov && !anim) { c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(OX + hov[0] * S, OY + hov[1] * S, S, S); c.lineWidth = 3; c.strokeStyle = '#fff176'; c.strokeRect(OX + hov[0] * S + 1.5, OY + hov[1] * S + 1.5, S - 3, S - 3); c.fillStyle = 'rgba(255,235,59,0.35)'; c.fillRect(OX + hov[0] * S, OY - 4, S, 4); c.fillRect(OX - 4, OY + hov[1] * S, 4, S); }
