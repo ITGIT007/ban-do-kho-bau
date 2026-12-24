@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="b8f2d2a24b5b">
+<meta name="build" content="1165a83cfd1a">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#4fc3e8">
 <title>Bản Đồ Kho Báu – Toạ Độ & La Bàn</title>
@@ -731,7 +731,15 @@ const sfx = {
   coins() { if (!ok()) return; const t = AC.currentTime; for (let k = 0; k < 10; k++) modal(t + k * 0.05 + Math.random() * 0.03, 2400 + Math.random() * 1600, 0.04, MAT.metal, 0.35); modal(t, 220, 0.12, MAT.wood, 0.3); },
   step() { if (!ok()) return; nz(AC.currentTime, 0.06, 0.05, { type: 'lowpass', f0: 900 }); }
 };
+// gợi ý đi từng chặng: bấm lần đầu chỉ chỗ xuất phát và chặng 1, bấm nữa chỉ chặng sau
+let hintR = '', hintK = 0;
+function mapHint() {
+  const r = rounds[ri]; if (!r || anim) return 'Đang mở rương…'; const c = ([x, y]) => [OX + (x + 0.5) * S, OY + (y + 0.5) * S], id = LV + '.' + ri + '.' + startT; if (hintR !== id) { hintR = id; hintK = 0; }
+  if (!r.steps.length) return GAME.tutorial(); const k = Math.min(hintK++, r.steps.length - 1); let a = 0; for (let j = 0; j < k; j++) a += r.steps[j][1]; const [d, n] = r.steps[k], p = r.path[a], q = r.path[a + n], last = k === r.steps.length - 1;
+  const st = { from: () => c(p), to: () => c(q), kind: 'drag', text: `💡 ${k ? 'Rồi' : 'Từ ' + (r.from.mark ? MARKS[r.from.mark.k].join(' ') : 'ô ' + r.from.coord) + ','} đếm ${n} ô về phía ${DIRS[d][2]} → tới ô ${coord(...q)}${last ? '. Đào ở đó!' : '. Bấm 💡 nữa để xem chặng sau'}` }; return [st];
+}
 const GAME = {
+  hint: mapHint,
   id: 'bdkb', title: '🗺️ BẢN ĐỒ KHO BÁU', hands: 1, tempo: 96, player: 'Thuyền trưởng nhí', boardTitle: 'Tổng điểm các hòn đảo', fmt: s => s + ' điểm', amb: 'harbor',
   camHint: '☝️ Chỉ ngón trỏ vào ô trên bản đồ · 🤏 chụm tay để đào',
   tutorial: () => { const r = rounds[ri] || rounds[0]; if (!r) return []; return [{ from: () => [OX + (r.tx + 0.5) * S, OY - 20 * U], to: () => [OX + (r.tx + 0.5) * S, OY + (r.ty + 0.5) * S], kind: 'drag', text: `🗺️ Tìm cột ${LET[r.tx]} ở trên, dò xuống hàng ${r.ty + 1} – chạm vào ô đó để đào!` }]; },
